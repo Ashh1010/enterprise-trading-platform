@@ -1,0 +1,9 @@
+.content {
+  display: flex;
+  min-height: calc(100vh - 120px);
+}
+
+main {
+  flex: 1;
+  padding: 20px;
+}
