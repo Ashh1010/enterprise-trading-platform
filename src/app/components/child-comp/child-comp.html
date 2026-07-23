@@ -1,0 +1,18 @@
+<p>child-comp works!</p>
+<h1>{{user()}}</h1>
+<h2>Counter: {{counter()}}</h2>
+<button (click)="increment()">Increment</button>
+<button (click)="decrement()">Decrement</button>
+<input type="text" [value]="counter()" (input)="counter.set($any($event.target).value)" placeholder="Count..." #increment1>
+<hr>
+<h1>{{userType}}</h1>
+<input type="text" [value]="name()" (input)="name.set($event.target.value)" placeholder="Enter name...">
+<input type="text" [value]="age()" (input)="age.set($any($event.target).value)" placeholder="Enter age...">
+<hr>
+<button (click)="onSend()">From child</button>
+<button (click)="onTextSend()">Text from Child</button>
+
+
+<div>
+    <ng-content></ng-content>
+</div>

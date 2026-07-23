@@ -1,0 +1,14 @@
+<p>crud-operations works!</p>
+<div>
+    @for (user of users(); track user.id) {
+        <ul>
+            <li>ID: {{user.id}}</li>
+            <li>Name: {{user.firstName}} {{user.lastname}}</li>
+            <li>Email: {{user.email}}</li>
+            <li>Age: {{user.age}}</li>
+        </ul>
+        <button class="btn btn-primary" (click)="onClickEdit(user.id)">EDIT</button>
+        <button class="btn btn-danger" (click)="deleteUserData(user.id)">DELETE</button>
+        <hr>
+    }
+</div>

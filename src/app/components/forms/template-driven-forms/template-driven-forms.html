@@ -1,0 +1,328 @@
+<p>template-driven-forms works!</p>
+<!-- <form action="post" #contactForm="ngForm" (ngSubmit)="onContactSubmit(contactForm)">
+    <div class="row">
+        <div>
+            <label>Name</label>
+            <input type="text" required name="name" minlength="5" [(ngModel)]="contact.name" #name="ngModel">
+            @if(name.invalid && (name.touched || contactForm.submitted)) {
+                <div>
+                    @if(name.errors?.['required']){
+                        <span>Name is required</span>
+                    }
+                    @if(name.errors?.['minlength']) {
+                        <span>Min 5 Characters is required</span>
+                    }
+                </div>
+            }
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="text" required email name="email" [(ngModel)]="contact.email" #email="ngModel">
+            @if(email.invalid && (email.touched || contactForm.submitted)) {
+                <div>
+                    @if(email.errors?.['required']) {
+                        <span>Email is required</span>
+                    }
+                    @if (email.errors?.['email']) {
+                        <span>Email is invalid</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div>
+        <div>
+            <label>Phone</label>
+            <input type="text" required name="phone" minlength="10" [(ngModel)]="contact.phone" #phone="ngModel">
+            @if(phone.invalid && (phone.touched || contactForm.submitted)) {
+                <div>
+                    @if(phone.errors?.['required']) {
+                        <span>Phone No is required</span>
+                    }
+                    @if(phone.errors?.['minlength']) {
+                        <span>Must contain 10digits</span>
+                    }
+                </div>
+            }
+        </div>
+        <div>
+            <label>Country</label>
+            <select name="country" required [(ngModel)]="contact.country" #country="ngModel">
+                <option value="">Select Country</option>
+                @for(item of countries; track item) {
+                <option [value]="item">{{item}}</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div>
+        <div>
+            <label>Department</label>
+            <select name="department" required [(ngModel)]="contact.department" #department="ngModel">
+                <option value="">Select Department</option>
+                @for(item of departments; track item) {
+                <option [value]="item">{{item}}</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label>Gender</label>
+            <select name="gender" required [(ngModel)]="contact.gender" #gender="ngModel">
+                <option value="">Select Gender</option>
+                @for (item of genders; track item) {
+                <option [value]="item">{{item}}</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div>
+        <div>
+            <label>Comments</label>
+            <textarea name="message" required [(ngModel)]="contact.message" #message="ngModel"></textarea>
+        </div>
+        <div>
+            <label>Terms</label>
+            <input type="checkbox" name="acceptTerms" required [(ngModel)]="contact.acceptTerms" #acceptterms="ngModel">Agree to Consent
+        </div>
+    </div>
+    <div>
+        <label>Assisted</label>
+        <div>
+            <label for="yes">Yes</label>
+            <input type="radio" name="assisted" id="yes" value="Yes" required [(ngModel)]="contact.assisted">
+        </div>
+        <div>
+            <label for="no">No</label>
+            <input type="radio" name="assisted" id="no" value="No" required [(ngModel)]="contact.assisted">
+        </div>
+    </div>
+    <div>
+        <button type="submit" [disabled]="contactForm.invalid">Submit</button>
+        <button type="reset" (click)="onResetForm(contactForm)">Reset Form</button>
+    </div>
+</form> -->
+
+<mat-card>
+
+    <mat-card-header>
+        <mat-card-title>
+            Contact Form
+        </mat-card-title>
+    </mat-card-header>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-content>
+
+        <form #contactForm="ngForm" (ngSubmit)="onContactSubmit(contactForm)">
+
+            <div class="row">
+
+                <!---------------- Name ---------------->
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Name</mat-label>
+
+                    <input matInput name="name" required minlength="5" [(ngModel)]="contact.name" #name="ngModel">
+
+                    @if(name.errors?.['required'] &&
+                    (name.touched || contactForm.submitted)){
+
+                    <mat-error>
+                        Name is required
+                    </mat-error>
+
+                    }
+
+                    @if(name.errors?.['minlength'] &&
+                    (name.touched || contactForm.submitted)){
+
+                    <mat-error>
+                        Minimum 5 characters required
+                    </mat-error>
+
+                    }
+
+                </mat-form-field>
+
+                <!---------------- Email ---------------->
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Email</mat-label>
+
+                    <input matInput type="email" name="email" required email [(ngModel)]="contact.email"
+                        #email="ngModel">
+
+                    @if(email.errors?.['required'] &&
+                    (email.touched || contactForm.submitted)){
+
+                    <mat-error>Email is required</mat-error>
+
+                    }
+
+                    @if(email.errors?.['email'] &&
+                    (email.touched || contactForm.submitted)){
+
+                    <mat-error>Invalid email</mat-error>
+
+                    }
+
+                </mat-form-field>
+
+            </div>
+
+            <div class="row">
+
+                <!---------------- Phone ---------------->
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Phone</mat-label>
+
+                    <input matInput name="phone" required minlength="10" maxlength="10" [(ngModel)]="contact.phone"
+                        #phone="ngModel">
+
+                    @if(phone.errors?.['required'] &&
+                    (phone.touched || contactForm.submitted)){
+
+                    <mat-error>Phone is required</mat-error>
+
+                    }
+
+                    @if(phone.errors?.['minlength'] &&
+                    (phone.touched || contactForm.submitted)){
+
+                    <mat-error>Minimum 10 digits</mat-error>
+
+                    }
+
+                </mat-form-field>
+
+                <!---------------- Country ---------------->
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Country</mat-label>
+
+                    <mat-select name="country" required [(ngModel)]="contact.country" #country="ngModel">
+
+                        @for(item of countries; track item){
+
+                        <mat-option [value]="item">
+                            {{item}}
+                        </mat-option>
+
+                        }
+
+                    </mat-select>
+
+                </mat-form-field>
+
+            </div>
+
+            <div class="row">
+
+                <!---------------- Department ---------------->
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Department</mat-label>
+
+                    <mat-select name="department" required [(ngModel)]="contact.department">
+
+                        @for(item of departments; track item){
+
+                        <mat-option [value]="item">
+                            {{item}}
+                        </mat-option>
+
+                        }
+
+                    </mat-select>
+
+                </mat-form-field>
+
+                <!---------------- Gender ---------------->
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Gender</mat-label>
+
+                    <mat-select name="gender" required [(ngModel)]="contact.gender">
+
+                        @for(item of genders; track item){
+
+                        <mat-option [value]="item">
+                            {{item}}
+                        </mat-option>
+
+                        }
+
+                    </mat-select>
+
+                </mat-form-field>
+
+            </div>
+
+            <!---------------- Message ---------------->
+
+            <mat-form-field appearance="outline" class="full-width">
+
+                <mat-label>Comments</mat-label>
+
+                <textarea matInput rows="4" name="message" required [(ngModel)]="contact.message">
+    </textarea>
+
+            </mat-form-field>
+
+            <!---------------- Checkbox ---------------->
+
+            <mat-checkbox name="acceptTerms" required [(ngModel)]="contact.acceptTerms">
+
+                I agree to the Terms & Conditions
+
+            </mat-checkbox>
+
+            <br><br>
+
+            <!---------------- Radio ---------------->
+
+            <label>Assisted?</label>
+
+            <mat-radio-group name="assisted" required [(ngModel)]="contact.assisted">
+
+                <mat-radio-button value="Yes">
+                    Yes
+                </mat-radio-button>
+
+                &nbsp;&nbsp;
+
+                <mat-radio-button value="No">
+                    No
+                </mat-radio-button>
+
+            </mat-radio-group>
+
+            <br><br>
+
+            <button mat-raised-button color="primary" type="submit" [disabled]="contactForm.invalid">
+
+                Submit
+
+            </button>
+
+            &nbsp;
+
+            <button mat-stroked-button color="warn" type="reset" (click)="onResetForm(contactForm)">
+
+                Reset
+
+            </button>
+
+        </form>
+
+    </mat-card-content>
+
+</mat-card>

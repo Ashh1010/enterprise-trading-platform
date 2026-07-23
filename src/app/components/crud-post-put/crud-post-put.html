@@ -1,0 +1,35 @@
+<p>crud-post-put works!</p>
+<form action="post" [formGroup]="userForm" (ngSubmit)="onUserFormSubmit()">
+    <div class="row">
+        <div class="col-md-6">
+            <label>Email</label>
+            <input type="text" formControlName="email" class="form-control" placeholder="Enter Email here">
+            @if(email.invalid && (email.touched || email.dirty)) {
+                @if(email.errors?.['required']) {
+                    <small>Email is required</small>
+                }
+                @if(email.errors?.['email']) {
+                    <small>Email is invalid</small>
+                }
+            }
+        </div>
+        <div class="col-md-6">
+            <label>Age</label>
+            <input type="number" formControlName="age" class="form-control" placeholder="Enter Age here">
+            @if(age.invalid && (age.touched || age.dirty)) {
+                @if(age.errors?.['required']) {
+                    <small>Age is required</small>
+                }
+                @if(age.errors?.['min']) {
+                    <small>Age should be greater than 18</small>
+                }
+                @if(age.errors?.['max']) {
+                    <small>Age should be less than 70</small>
+                }
+            }
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit">Submit</button>
+    </div>
+</form>

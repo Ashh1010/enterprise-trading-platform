@@ -1,0 +1,23 @@
+<p>parent-comp works!</p>
+
+<h3>Parent Counter: {{counter()}}</h3>
+<h3>Parent name: {{name()}}</h3>
+<h3>Parent age: {{age()}}</h3>
+
+<button #btn>Click here</button>
+
+<!-- @defer (on interaction(btn)) { -->
+    <app-child-comp [user]="userName" (sendMessage)="receiveMessage($event)" [(counter)]="counter" [userType]="usertype" (sendText)="receiveText($event)" [(name)]="name" [(age)]="age">
+        <h2 #header2>Projected Content</h2>
+    </app-child-comp>
+<!-- } -->
+
+<!-- @placeholder {
+    Child will be displayed here
+}
+
+@loading {
+    Wait for sometime....
+} -->
+
+

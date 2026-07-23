@@ -1,0 +1,27 @@
+mat-card {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.row mat-form-field {
+    flex: 1;
+}
+
+.full-width {
+    width: 100%;
+}
+
+mat-radio-button {
+    margin-right: 20px;
+}
+
+button {
+    margin-right: 10px;
+}

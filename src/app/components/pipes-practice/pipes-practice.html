@@ -1,0 +1,28 @@
+<p>pipes-practice works!</p>
+<ul>
+    @for (user of users | orderPipe : 'desc'; track user.age) {
+        <li>{{user.name | upperCasePipe}} - {{user.age}}</li>
+    }
+</ul>
+
+<!-- <div class="container mt-5">
+  <h1 class="text-primary">Bootstrap Test</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="bg-primary text-white p-3">
+        Left
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="bg-success text-white p-3">
+        Right
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-danger mt-3">
+    Test Button
+  </button>
+</div> -->

@@ -1,0 +1,356 @@
+<!-- <p>reactive-forms works!</p>
+<form action="post" [formGroup]="employeeForm" (ngSubmit)="onEmployeeSubmit()">
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <input type="text" formControlName="firstname">
+                @if(firstname.invalid && (firstname.touched || firstname.dirty)) {
+                <div>
+                    @if(firstname.errors?.['required']) {
+                    <span>First name is required</span>
+                    }
+                    @if(firstname.errors?.['minlength']) {
+                    <span>Min length is 5</span>
+                    }
+                    @if(firstname.errors?.['maxlength']) {
+                    <span>Max length is 12</span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="col-md-6">
+                <input type="text" formControlName="lastname">
+                @if(lastname.invalid && (lastname.touched || lastname.dirty)) {
+                <div>
+                    @if(lastname.errors?.['required']) {
+                    <span>First name is required</span>
+                    }
+                    @if(lastname.errors?.['minlength']) {
+                    <span>Min length is 5</span>
+                    }
+                    @if(lastname.errors?.['maxlength']) {
+                    <span>Max length is 12</span>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <input type="text" formControlName="email">
+                @if(email.invalid && (email.touched || email.dirty)) {
+                <div>
+                    @if(email.errors?.['required']) {
+                    <span>Email is is required</span>
+                    }
+                    @if(email.errors?.['email']) {
+                    <span>Email is invalid</span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="col-md-6">
+                <input type="text" formControlName="phone">
+                @if(phone.invalid && (phone.touched || phone.dirty)) {
+                <div>
+                    @if(phone.errors?.['required']) {
+                    <span>Phone is is required</span>
+                    }
+                    @if(phone.errors?.['pattern']) {
+                    <span>Phone is invalid</span>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <input type="text" formControlName="age">
+                @if(age.invalid && (age.touched || age.dirty)) {
+                <div>
+                    @if(age.errors?.['required']) {
+                    <span>age is is required</span>
+                    }
+                    @if(age.errors?.['min']) {
+                    <span>Min is less</span>
+                    }
+                    @if(age.errors?.['max']) {
+                    <span>Max is high</span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="col-md-6">
+                <select formControlName="department">
+                    <option value="">Select department</option>
+                    @for (item of departments; track item) {
+                    <option [value]="item">{{item}}</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <select formControlName="designation">
+                    <option value="">Select designation</option>
+                    @for (item of designations; track item) {
+                    <option [value]="item">{{item}}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <input type="checkbox" formControlName="active">
+            </div>
+        </div>
+        <div>
+            <button [disabled]="employeeForm.invalid" class="btn btn-primary mt-3">Submit</button>
+            <button (click)="onReset()" class="btn btn-secondary mt-3">Reset</button>
+        </div>
+    </div>
+</form> -->
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Employee Registration</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form [formGroup]="employeeForm" (ngSubmit)="onEmployeeSubmit()">
+
+                <!-- Row 1 -->
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">First Name</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Enter First Name"
+                            formControlName="firstname">
+
+                        @if(firstname.invalid && (firstname.touched || firstname.dirty)){
+                        <div class="text-danger mt-1">
+
+                            @if(firstname.errors?.['required']){
+                            <small>First name is required.</small>
+                            }
+
+                            @if(firstname.errors?.['minlength']){
+                            <small>Minimum 5 characters required.</small>
+                            }
+
+                            @if(firstname.errors?.['maxlength']){
+                            <small>Maximum 12 characters allowed.</small>
+                            }
+
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Last Name</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Enter Last Name"
+                            formControlName="lastname">
+
+                        @if(lastname.invalid && (lastname.touched || lastname.dirty)){
+                        <div class="text-danger mt-1">
+
+                            @if(lastname.errors?.['required']){
+                            <small>Last name is required.</small>
+                            }
+
+                            @if(lastname.errors?.['minlength']){
+                            <small>Minimum 5 characters required.</small>
+                            }
+
+                            @if(lastname.errors?.['maxlength']){
+                            <small>Maximum 12 characters allowed.</small>
+                            }
+
+                        </div>
+                        }
+                    </div>
+
+                </div>
+
+                <!-- Row 2 -->
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            placeholder="Enter Email"
+                            formControlName="email">
+
+                        @if(email.invalid && (email.touched || email.dirty)){
+                        <div class="text-danger mt-1">
+
+                            @if(email.errors?.['required']){
+                            <small>Email is required.</small>
+                            }
+
+                            @if(email.errors?.['email']){
+                            <small>Enter a valid email.</small>
+                            }
+
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Phone</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="9876543210"
+                            formControlName="phone">
+
+                        @if(phone.invalid && (phone.touched || phone.dirty)){
+                        <div class="text-danger mt-1">
+
+                            @if(phone.errors?.['required']){
+                            <small>Phone is required.</small>
+                            }
+
+                            @if(phone.errors?.['pattern']){
+                            <small>Invalid phone number.</small>
+                            }
+
+                        </div>
+                        }
+                    </div>
+
+                </div>
+
+                <!-- Row 3 -->
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Age</label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            placeholder="Enter Age"
+                            formControlName="age">
+
+                        @if(age.invalid && (age.touched || age.dirty)){
+                        <div class="text-danger mt-1">
+
+                            @if(age.errors?.['required']){
+                            <small>Age is required.</small>
+                            }
+
+                            @if(age.errors?.['min']){
+                            <small>Minimum age is 18.</small>
+                            }
+
+                            @if(age.errors?.['max']){
+                            <small>Maximum age is 60.</small>
+                            }
+
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Department</label>
+
+                        <select
+                            class="form-select"
+                            formControlName="department">
+
+                            <option value="">Select Department</option>
+
+                            @for(item of departments; track item){
+                            <option [value]="item">
+                                {{item}}
+                            </option>
+                            }
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Row 4 -->
+
+                <div class="row mb-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Designation</label>
+
+                        <select
+                            class="form-select"
+                            formControlName="designation">
+
+                            <option value="">Select Designation</option>
+
+                            @for(item of designations; track item){
+                            <option [value]="item">
+                                {{item}}
+                            </option>
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-center mt-4">
+
+                        <div class="form-check">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                formControlName="active">
+
+                            <label class="form-check-label">
+                                Active Employee
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        [disabled]="employeeForm.invalid">
+
+                        Submit
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        (click)="onReset()">
+
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
