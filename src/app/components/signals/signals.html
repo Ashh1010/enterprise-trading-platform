@@ -1,1 +1,17 @@
 <p>signals works!</p>
+<h2>Angular Signals Counter</h2>
+<h3>{{count()}}</h3>
+<h3>{{total()}}</h3>
+<h3>{{fullName()}}</h3>
+<h3>{{grandTotal()}}</h3>
+<button (click)="onIncrement()">Increment</button>
+<button (click)="onDecrement()">Decrement</button>
+<button (click)="onReset()">Reset</button>
+<hr>
+<h2>Theme</h2>
+<p>Current Theme: {{isDark() ? 'Dark' : 'Light'}}</p>
+<button (click)="onThemeToggle()">Toggle Theme</button>
+<hr>
+@if(signalService.user()) {
+    <h2>{{signalService.user()?.name}}</h2>
+}

@@ -7,9 +7,10 @@
 <button #btn>Click here</button>
 
 <!-- @defer (on interaction(btn)) { -->
-    <app-child-comp [user]="userName" (sendMessage)="receiveMessage($event)" [(counter)]="counter" [userType]="usertype" (sendText)="receiveText($event)" [(name)]="name" [(age)]="age">
-        <h2 #header2>Projected Content</h2>
-    </app-child-comp>
+<app-child-comp [user]="userName" (sendMessage)="receiveMessage($event)" [(counter)]="counter" [userType]="usertype"
+    (sendText)="receiveText($event)" [(name)]="name" [(age)]="age">
+    <h2 #header2>Projected Content</h2>
+</app-child-comp>
 <!-- } -->
 
 <!-- @placeholder {
@@ -20,4 +21,12 @@
     Wait for sometime....
 } -->
 
-
+<!-- @defer (on hover; on interaction(showComments)) {
+<article-comments />
+} @placeholder (minimum 1s) {
+<p>Placeholder for comments</p>
+} @loading (minimum 1s; after 500ms) {
+<p>Loading comments...</p>
+} @error {
+<p>Failed to load comments</p>
+} -->

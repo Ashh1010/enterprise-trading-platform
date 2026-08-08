@@ -45,6 +45,10 @@ export const Home_Routes: Routes = [
             {
                 path: 'crudPostPut/:id',
                 loadComponent: () => import('../crud-post-put/crud-post-put').then(c => c.CrudPostPut)
+            },
+            {
+                path: 'subjects',
+                loadComponent: () => import('../subjects/subjects').then(c => c.Subjects)
             }
         ]
     }
